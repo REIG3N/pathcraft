@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portfolio de Ryan Bardat, développeur fullstack : projets, parcours et contact."
+    />
+    <meta
+      name="keywords"
+      content="Ryan Bardat, développeur fullstack, portfolio, React Native, Angular, TypeScript, Python, Node.js, .NET, développement web"
+    />
+    <meta name="author" content="Ryan Bardat" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://ryan-bardat-portfolio.netlify.app/assets/images/profile/ryan-portrait.jpg" />
+    <link rel="icon" href="assets/images/profile/ryan-portrait.jpg" />
+    <meta
+      property="og:title"
+      content="Ryan Bardat - Portfolio Développeur Fullstack"
+    />
+    <meta
+      property="og:description"
+      content="Projets, parcours et contact de Ryan Bardat, développeur fullstack."
+    />
+
+    <title>Ryan Bardat - Portfolio Développeur Fullstack</title>
+    <link rel="stylesheet" href="assets/tailwind.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js"></script>
+  </head>
+
+  <body>
+    <!-- Navbar minimaliste avec menu burger -->
+    <nav class="fixed top-6 right-6 z-50">
+      <button
+        id="menuToggle"
+        class="w-12 h-12 flex flex-col justify-center items-center bg-transparent border-none cursor-pointer focus:outline-none"
+        aria-label="Menu de navigation"
+        aria-expanded="false"
+      >
+        <span
+          id="burgerLine1"
+          class="w-8 h-0.5 bg-white mb-2 transition-all duration-300"
+        ></span>
+        <span
+          id="burgerLine2"
+          class="w-8 h-0.5 bg-white mb-2 transition-all duration-300"
+        ></span>
+        <span
+          id="burgerLine3"
+          class="w-8 h-0.5 bg-white transition-all duration-300"
+        ></span>
+      </button>
+
+      <!-- Menu overlay -->
+      <div
+        id="menuOverlay"
+        class="fixed inset-0 bg-black bg-opacity-80 backdrop-blur-sm hidden flex-col justify-center items-center z-40"
+      >
+        <nav class="flex flex-col items-center gap-8">
+          <a
+            href="#home"
+            class="text-white text-2xl font-semibold hover:text-[#00BCC8] transition-colors duration-300"
+            onclick="closeMenu()"
+            >Accueil</a
+          >
+          <a
+            href="#projectContainer"
+            class="text-white text-2xl font-semibold hover:text-[#00BCC8] transition-colors duration-300"
+            onclick="closeMenu()"
+            >Projets</a
+          >
+          <a
+            href="#parcoursContainer"
+            class="text-white text-2xl font-semibold hover:text-[#00BCC8] transition-colors duration-300"
+            onclick="closeMenu()"
+            >Parcours</a
+          >
+          <a
+            href="#contactContainer"
+            class="text-white text-2xl font-semibold hover:text-[#00BCC8] transition-colors duration-300"
+            onclick="closeMenu()"
+            >Contact</a
+          >
+        </nav>
+      </div>
+    </nav>
+
+    <!-- Section Hero -->
+      <section
+        id="home"
+        class="flex flex-col min-[1200px]:flex-row items-center justify-center min-h-[700px] py-12 bg-[#00BCC8]"
+      >
+      <div class="w-full min-[1200px]:w-1/2 flex justify-center min-[1200px]:justify-end p-8 min-[1200px]:pr-16">
+        <img
+          src="assets/images/profile/ryan-portrait.jpg"
+          alt="Photo de Ryan Bardat"
+          width="440"
+          height="550"
+          class="w-56 sm:w-72 min-[1200px]:w-[400px] rounded-xl"
+        />
+      </div>
+
+      <div class="w-full min-[1200px]:w-1/2 p-8">
+        <div class="text-center min-[1200px]:text-left">
+          <h1 class="text-5xl sm:text-6xl font-bold mb-4">BARDAT Ryan</h1>
+          <p class="text-3xl font-semibold mb-8">Développeur fullstack</p>
+          <div class="flex flex-wrap gap-4 justify-center min-[1200px]:justify-start">
+            <a href="#projectContainer" class="px-6 py-3 bg-[#1f0043] text-white font-semibold rounded-lg hover:bg-black transition-colors duration-300">Voir les projets</a>
+            <a href="assets/CV_Ryan_Bardat.pdf" download class="px-6 py-3 bg-white text-black font-semibold rounded-lg hover:bg-gray-100 transition-colors duration-300">Télécharger mon CV</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Animated Waves Separator -->
+    <div class="wave-container w-full overflow-hidden" aria-hidden="true">
+      <div class="wave-wrapper flex">
+        <img src="assets/separators/waves/wave-1.svg" alt="" class="wave-img" />
+        <img src="assets/separators/waves/wave-2.svg" alt="" class="wave-img" />
+        <img src="assets/separators/waves/wave-3.svg" alt="" class="wave-img" />
+        <!-- Répétition pour continuité -->
+        <img src="assets/separators/waves/wave-1.svg" alt="" class="wave-img" />
+        <img src="assets/separators/waves/wave-2.svg" alt="" class="wave-img" />
+        <img src="assets/separators/waves/wave-3.svg" alt="" class="wave-img" />
+      </div>
+    </div>
+
+    <!-- Section Projets -->
+    <section
+      id="projectContainer"
+      class="flex flex-col items-center bg-[#1f0043] min-h-[700px] py-12"
+    >
+      <h2 class="text-white text-4xl font-bold mt-12 mb-12">Projets</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl w-full px-8 pb-12">
+        <article class="project-card bg-[#D9D9D9] rounded-xl p-6 flex flex-col">
+          <a href="https://github.com/REIG3N/punch-analyzer" target="_blank" rel="noopener noreferrer" class="block mb-4"><img src="assets/images/projects/cvboxing.jpg" alt="Squelette détecté sur un direct du bras gauche, à côté de la chronologie des coups détectés" loading="lazy" class="w-full h-48 object-cover object-top rounded-xl" /></a>
+          <div class="flex-1 flex flex-col">
+            <div class="flex items-baseline justify-between gap-3 mb-3">
+              <h3 class="text-xl font-bold text-black">CVBoxing</h3>
+              <span class="text-xs text-gray-600 italic whitespace-nowrap">en cours</span>
+            </div>
+            <p class="text-black mb-4 flex-1">Analyse de frappe en boxe à partir d’une vidéo, par vision par ordinateur.</p>
+            <ul class="flex flex-wrap gap-2 mb-3" aria-label="Technologies"><li class="px-3 py-1 bg-black text-white text-sm rounded-full">Python</li><li class="px-3 py-1 bg-black text-white text-sm rounded-full">MediaPipe</li><li class="px-3 py-1 bg-black text-white text-sm rounded-full">OpenCV</li><li class="px-3 py-1 bg-black text-white text-sm rounded-full">Gradio</li></ul>
+            <div class="flex justify-between items-center gap-4"><a href="https://github.com/REIG3N/punch-analyzer" target="_blank" rel="noopener noreferrer" class="text-black font-semibold hover:underline">Voir le repo →</a></div>
+          </div>
+        </article>
+        <article class="project-card bg-[#D9D9D9] rounded-xl p-6 flex flex-col">
+          <a href="https://github.com/REIG3N/contact-crm" target="_blank" rel="noopener noreferrer" class="block mb-4"><img src="assets/images/projects/contact-crm.jpg" alt="Tableau de bord de Contact CRM avec les statistiques et les derniers contacts" loading="lazy" class="w-full h-48 object-cover object-top rounded-xl" /></a>
+          <div class="flex-1 flex flex-col">
+            <div class="flex items-baseline justify-between gap-3 mb-3">
+              <h3 class="text-xl font-bold text-black">Contact CRM</h3>
+              <span class="text-xs text-gray-600 italic whitespace-nowrap">terminé</span>
+            </div>
+            <p class="text-black mb-4 flex-1">Mini CRM en Angular : contacts, catégories, favoris, tableau de bord.</p>
+            <ul class="flex flex-wrap gap-2 mb-3" aria-label="Technologies"><li class="px-3 py-1 bg-black text-white text-sm rounded-full">Angular</li><li class="px-3 py-1 bg-black text-white text-sm rounded-full">TypeScript</li><li class="px-3 py-1 bg-black text-white text-sm rounded-full">Signals</li><li class="px-3 py-1 bg-black text-white text-sm rounded-full">Vitest</li></ul>
+            <div class="flex justify-between items-center gap-4"><a href="https://github.com/REIG3N/contact-crm" target="_blank" rel="noopener noreferrer" class="text-black font-semibold hover:underline">Voir le repo →</a></div>
+          </div>
+        </article>
+        <article class="project-card bg-[#D9D9D9] rounded-xl p-6 flex flex-col">
+          <div class="mb-4"><img src="assets/images/projects/homelab.jpg" alt="Schéma des services du serveur rb-server, regroupés par usage" loading="lazy" class="w-full h-48 object-cover object-top rounded-xl" /></div>
+          <div class="flex-1 flex flex-col">
+            <div class="flex items-baseline justify-between gap-3 mb-3">
+              <h3 class="text-xl font-bold text-black">Homelab rb-server</h3>
+              <span class="text-xs text-gray-600 italic whitespace-nowrap">en cours</span>
+            </div>
+            <p class="text-black mb-4 flex-1">Serveur auto-hébergé : une dizaine de services en conteneurs.</p>
+            <ul class="flex flex-wrap gap-2 mb-3" aria-label="Technologies"><li class="px-3 py-1 bg-black text-white text-sm rounded-full">Docker Compose</li><li class="px-3 py-1 bg-black text-white text-sm rounded-full">Nginx</li><li class="px-3 py-1 bg-black text-white text-sm rounded-full">Ubuntu Server</li><li class="px-3 py-1 bg-black text-white text-sm rounded-full">Tailscale</li></ul>
+            <div class="flex justify-between items-center gap-4"></div>
+          </div>
+        </article>
+        <article class="project-card bg-[#D9D9D9] rounded-xl p-6 flex flex-col">
+          <a href="https://github.com/REIG3N/dotfiles" target="_blank" rel="noopener noreferrer" class="block mb-4"><img src="assets/images/projects/dotfiles.jpg" alt="Bureau Sway avec btop, fastfetch et Vim" loading="lazy" class="w-full h-48 object-cover object-top rounded-xl" /></a>
+          <div class="flex-1 flex flex-col">
+            <div class="flex items-baseline justify-between gap-3 mb-3">
+              <h3 class="text-xl font-bold text-black">Dotfiles</h3>
+              <span class="text-xs text-gray-600 italic whitespace-nowrap">en cours</span>
+            </div>
+            <p class="text-black mb-4 flex-1">Configuration de mon poste Arch Linux : shell, éditeur, gestionnaire de fenêtres.</p>
+            <ul class="flex flex-wrap gap-2 mb-3" aria-label="Technologies"><li class="px-3 py-1 bg-black text-white text-sm rounded-full">Linux</li><li class="px-3 py-1 bg-black text-white text-sm rounded-full">Sway</li><li class="px-3 py-1 bg-black text-white text-sm rounded-full">Shell</li><li class="px-3 py-1 bg-black text-white text-sm rounded-full">Vim</li></ul>
+            <div class="flex justify-between items-center gap-4"><a href="https://github.com/REIG3N/dotfiles" target="_blank" rel="noopener noreferrer" class="text-black font-semibold hover:underline">Voir le repo →</a></div>
+          </div>
+        </article>
+        <article class="project-card bg-[#D9D9D9] rounded-xl p-6 flex flex-col">
+          <a href="https://github.com/REIG3N/SparringCompanion" target="_blank" rel="noopener noreferrer" class="block mb-4"><img src="assets/images/projects/sparring-companion.jpg" alt="Trois écrans de Sparring Companion : connexion, tableau de bord de la semaine, saisie d’une session" loading="lazy" class="w-full h-48 object-cover object-top rounded-xl" /></a>
+          <div class="flex-1 flex flex-col">
+            <div class="flex items-baseline justify-between gap-3 mb-3">
+              <h3 class="text-xl font-bold text-black">Sparring Companion</h3>
+              <span class="text-xs text-gray-600 italic whitespace-nowrap">non maintenu</span>
+            </div>
+            <p class="text-black mb-4 flex-1">Application mobile pour suivre ses séances de sparring.</p>
+            <ul class="flex flex-wrap gap-2 mb-3" aria-label="Technologies"><li class="px-3 py-1 bg-black text-white text-sm rounded-full">React Native</li><li class="px-3 py-1 bg-black text-white text-sm rounded-full">Expo</li><li class="px-3 py-1 bg-black text-white text-sm rounded-full">Supabase</li></ul>
+            <div class="flex justify-between items-center gap-4"><a href="https://github.com/REIG3N/SparringCompanion" target="_blank" rel="noopener noreferrer" class="text-black font-semibold hover:underline">Voir le repo →</a></div>
+          </div>
+        </article>
+        <article class="project-card bg-[#D9D9D9] rounded-xl p-6 flex flex-col">
+          <a href="https://spallian-pokeapi.vercel.app" target="_blank" rel="noopener noreferrer" class="block mb-4"><img src="assets/images/projects/pokequizz.jpg" alt="Écran d’accueil de PokeQuizz" loading="lazy" class="w-full h-48 object-cover object-top rounded-xl" /></a>
+          <div class="flex-1 flex flex-col">
+            <div class="flex items-baseline justify-between gap-3 mb-3">
+              <h3 class="text-xl font-bold text-black">PokeQuizz</h3>
+              <span class="text-xs text-gray-600 italic whitespace-nowrap">test technique</span>
+            </div>
+            <p class="text-black mb-4 flex-1">Retrouver un Pokémon à partir de sa silhouette, par génération.</p>
+            <ul class="flex flex-wrap gap-2 mb-3" aria-label="Technologies"><li class="px-3 py-1 bg-black text-white text-sm rounded-full">React</li><li class="px-3 py-1 bg-black text-white text-sm rounded-full">JavaScript</li><li class="px-3 py-1 bg-black text-white text-sm rounded-full">PokéAPI</li></ul>
+            <div class="flex justify-between items-center gap-4"><a href="https://spallian-pokeapi.vercel.app" target="_blank" rel="noopener noreferrer" class="text-black font-semibold hover:underline">Voir le projet →</a><a href="https://github.com/REIG3N/Spallian-pokeapi" target="_blank" rel="noopener noreferrer" class="text-black font-semibold hover:underline">Voir le repo →</a></div>
+          </div>
+        </article>
+        <article class="project-card bg-[#D9D9D9] rounded-xl p-6 flex flex-col">
+          <a href="https://creative-dev-gsap-harry-potter-c88u.vercel.app" target="_blank" rel="noopener noreferrer" class="block mb-4"><img src="assets/images/projects/harry-potter-quiz.jpg" alt="Écran d’accueil du quiz du Choixpeau" loading="lazy" class="w-full h-48 object-cover object-top rounded-xl" /></a>
+          <div class="flex-1 flex flex-col">
+            <div class="flex items-baseline justify-between gap-3 mb-3">
+              <h3 class="text-xl font-bold text-black">Harry Potter Quiz</h3>
+              <span class="text-xs text-gray-600 italic whitespace-nowrap">projet de groupe</span>
+            </div>
+            <p class="text-black mb-4 flex-1">Quiz animé sur l’univers Harry Potter.</p>
+            <ul class="flex flex-wrap gap-2 mb-3" aria-label="Technologies"><li class="px-3 py-1 bg-black text-white text-sm rounded-full">GSAP</li><li class="px-3 py-1 bg-black text-white text-sm rounded-full">JavaScript</li><li class="px-3 py-1 bg-black text-white text-sm rounded-full">HTML/CSS</li></ul>
+            <div class="flex justify-between items-center gap-4"><a href="https://creative-dev-gsap-harry-potter-c88u.vercel.app" target="_blank" rel="noopener noreferrer" class="text-black font-semibold hover:underline">Voir le projet →</a><a href="https://github.com/REIG3N/creative-dev-GSAP-Harry-Potter" target="_blank" rel="noopener noreferrer" class="text-black font-semibold hover:underline">Voir le repo →</a></div>
+          </div>
+        </article>
+        <article class="project-card bg-[#D9D9D9] rounded-xl p-6 flex flex-col">
+          <a href="https://github.com/REIG3N/blog-manager" target="_blank" rel="noopener noreferrer" class="block mb-4"><img src="assets/images/projects/blog-manager.jpg" alt="Liste des articles de Blog Manager avec la recherche et les filtres" loading="lazy" class="w-full h-48 object-cover object-top rounded-xl" /></a>
+          <div class="flex-1 flex flex-col">
+            <div class="flex items-baseline justify-between gap-3 mb-3">
+              <h3 class="text-xl font-bold text-black">Blog Manager</h3>
+              <span class="text-xs text-gray-600 italic whitespace-nowrap">terminé</span>
+            </div>
+            <p class="text-black mb-4 flex-1">Mini blog en React : articles, brouillons, recherche et filtres.</p>
+            <ul class="flex flex-wrap gap-2 mb-3" aria-label="Technologies"><li class="px-3 py-1 bg-black text-white text-sm rounded-full">React</li><li class="px-3 py-1 bg-black text-white text-sm rounded-full">TypeScript</li><li class="px-3 py-1 bg-black text-white text-sm rounded-full">React Router</li><li class="px-3 py-1 bg-black text-white text-sm rounded-full">Vitest</li></ul>
+            <div class="flex justify-between items-center gap-4"><a href="https://github.com/REIG3N/blog-manager" target="_blank" rel="noopener noreferrer" class="text-black font-semibold hover:underline">Voir le repo →</a></div>
+          </div>
+        </article>
+        <article class="project-card bg-[#D9D9D9] rounded-xl p-6 flex flex-col">
+          <a href="https://github.com/REIG3N/to-do-manager" target="_blank" rel="noopener noreferrer" class="block mb-4"><img src="assets/images/projects/to-do-manager.jpg" alt="Liste de tâches du To-Do Manager avec les filtres par statut" loading="lazy" class="w-full h-48 object-cover object-top rounded-xl" /></a>
+          <div class="flex-1 flex flex-col">
+            <div class="flex items-baseline justify-between gap-3 mb-3">
+              <h3 class="text-xl font-bold text-black">To-Do Manager</h3>
+              <span class="text-xs text-gray-600 italic whitespace-nowrap">terminé</span>
+            </div>
+            <p class="text-black mb-4 flex-1">Gestionnaire de tâches en Vue 3 avec filtres par statut.</p>
+            <ul class="flex flex-wrap gap-2 mb-3" aria-label="Technologies"><li class="px-3 py-1 bg-black text-white text-sm rounded-full">Vue</li><li class="px-3 py-1 bg-black text-white text-sm rounded-full">TypeScript</li><li class="px-3 py-1 bg-black text-white text-sm rounded-full">Vitest</li></ul>
+            <div class="flex justify-between items-center gap-4"><a href="https://github.com/REIG3N/to-do-manager" target="_blank" rel="noopener noreferrer" class="text-black font-semibold hover:underline">Voir le repo →</a></div>
+          </div>
+        </article>
+        <article class="project-card bg-[#D9D9D9] rounded-xl p-6 flex flex-col">
+          <a href="https://github.com/REIG3N/quizify" target="_blank" rel="noopener noreferrer" class="block mb-4"><img src="assets/images/projects/quizify.jpg" alt="Écran des résultats de Quizify dans le terminal" loading="lazy" class="w-full h-48 object-cover object-top rounded-xl" /></a>
+          <div class="flex-1 flex flex-col">
+            <div class="flex items-baseline justify-between gap-3 mb-3">
+              <h3 class="text-xl font-bold text-black">Quizify</h3>
+              <span class="text-xs text-gray-600 italic whitespace-nowrap">terminé</span>
+            </div>
+            <p class="text-black mb-4 flex-1">Quiz en ligne de commande par thème, avec scores par utilisateur.</p>
+            <ul class="flex flex-wrap gap-2 mb-3" aria-label="Technologies"><li class="px-3 py-1 bg-black text-white text-sm rounded-full">Python</li><li class="px-3 py-1 bg-black text-white text-sm rounded-full">CLI</li><li class="px-3 py-1 bg-black text-white text-sm rounded-full">JSON</li></ul>
+            <div class="flex justify-between items-center gap-4"><a href="https://github.com/REIG3N/quizify" target="_blank" rel="noopener noreferrer" class="text-black font-semibold hover:underline">Voir le repo →</a></div>
+          </div>
+        </article>
+        <article class="project-card bg-[#D9D9D9] rounded-xl p-6 flex flex-col">
+          <a href="https://github.com/REIG3N/brick-breaker" target="_blank" rel="noopener noreferrer" class="block mb-4"><img src="assets/images/projects/brick-breaker.jpg" alt="Partie de casse-briques avec des briques en forme de citrouille" loading="lazy" class="w-full h-48 object-cover object-top rounded-xl" /></a>
+          <div class="flex-1 flex flex-col">
+            <div class="flex items-baseline justify-between gap-3 mb-3">
+              <h3 class="text-xl font-bold text-black">Brick Breaker</h3>
+              <span class="text-xs text-gray-600 italic whitespace-nowrap">terminé</span>
+            </div>
+            <p class="text-black mb-4 flex-1">Casse-briques en Python avec Pygame.</p>
+            <ul class="flex flex-wrap gap-2 mb-3" aria-label="Technologies"><li class="px-3 py-1 bg-black text-white text-sm rounded-full">Python</li><li class="px-3 py-1 bg-black text-white text-sm rounded-full">Pygame</li></ul>
+            <div class="flex justify-between items-center gap-4"><a href="https://github.com/REIG3N/brick-breaker" target="_blank" rel="noopener noreferrer" class="text-black font-semibold hover:underline">Voir le repo →</a></div>
+          </div>
+        </article>
+        <article class="project-card bg-[#D9D9D9] rounded-xl p-6 flex flex-col">
+          <div class="mb-4"><img src="assets/images/projects/pokedex.jpg" alt="Fiche d'un Pokémon dans le Pokédex" loading="lazy" class="w-full h-48 object-cover object-top rounded-xl" /></div>
+          <div class="flex-1 flex flex-col">
+            <div class="flex items-baseline justify-between gap-3 mb-3">
+              <h3 class="text-xl font-bold text-black">Pokédex</h3>
+              <span class="text-xs text-gray-600 italic whitespace-nowrap">projet de groupe</span>
+            </div>
+            <p class="text-black mb-4 flex-1">Pokédex collaboratif pour consulter la fiche de chaque Pokémon. Le site et le dépôt d'origine ne sont plus en ligne.</p>
+            <ul class="flex flex-wrap gap-2 mb-3" aria-label="Technologies"><li class="px-3 py-1 bg-black text-white text-sm rounded-full">JavaScript</li><li class="px-3 py-1 bg-black text-white text-sm rounded-full">HTML/CSS</li><li class="px-3 py-1 bg-black text-white text-sm rounded-full">PokéAPI</li></ul>
+            
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section Parcours -->
+    <section id="parcoursContainer" class="flex flex-col items-center bg-[#1f0043] text-white py-12 px-8">
+      <h2 class="text-4xl font-bold mb-12">Parcours</h2>
+      <div class="grid gap-12 lg:grid-cols-2 max-w-7xl w-full">
+        <div>
+          <h3 class="text-2xl font-bold mb-6">Expériences et formations</h3>
+          <ol>
+            <li class="relative pl-6 pb-8 last:pb-0 border-l-2 border-[#00BCC8]">
+              <span class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-[#00BCC8]" aria-hidden="true"></span>
+              <p class="text-sm text-[#00BCC8] font-semibold">2026 – 2027</p>
+              <h4 class="text-lg font-bold">Bachelor Concepteur Développeur d&#x27;Applications</h4>
+              <p class="text-gray-300">ETNA, Ivry-sur-Seine</p>
+              <p class="mt-1 text-gray-200">Formation en alternance : front-end, back-end, serveurs, conteneurs.</p>
+            </li>
+            <li class="relative pl-6 pb-8 last:pb-0 border-l-2 border-[#00BCC8]">
+              <span class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-[#00BCC8]" aria-hidden="true"></span>
+              <p class="text-sm text-[#00BCC8] font-semibold">nov. 2023 – oct. 2024</p>
+              <h4 class="text-lg font-bold">Développeur fullstack</h4>
+              <p class="text-gray-300">VIR by JP, Paris</p>
+              <p class="mt-1 text-gray-200">BTB Horizon, SaaS B2B de suivi des livraisons de mobilier. Front Angular, appels à l’API REST .NET, refonte graphique de pages, automatisation de la conversion des fichiers Excel des clients.</p>
+            </li>
+            <li class="relative pl-6 pb-8 last:pb-0 border-l-2 border-[#00BCC8]">
+              <span class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-[#00BCC8]" aria-hidden="true"></span>
+              <p class="text-sm text-[#00BCC8] font-semibold">juin – août 2023</p>
+              <h4 class="text-lg font-bold">Développeur front (stage)</h4>
+              <p class="text-gray-300">BIVILINK, Paris</p>
+              <p class="mt-1 text-gray-200">Refonte graphique du site Wikiway et maquettes de l’application sous Figma.</p>
+            </li>
+            <li class="relative pl-6 pb-8 last:pb-0 border-l-2 border-[#00BCC8]">
+              <span class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-[#00BCC8]" aria-hidden="true"></span>
+              <p class="text-sm text-[#00BCC8] font-semibold">2021 – 2024</p>
+              <h4 class="text-lg font-bold">Bachelor Coding &amp; Digital Innovation</h4>
+              <p class="text-gray-300">IIM Digital School</p>
+              <p class="mt-1 text-gray-200">Front-end, back-end, UI/UX, gestion de projet, creative coding.</p>
+            </li>
+            <li class="relative pl-6 pb-8 last:pb-0 border-l-2 border-[#00BCC8]">
+              <span class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-[#00BCC8]" aria-hidden="true"></span>
+              <p class="text-sm text-[#00BCC8] font-semibold">déc. 2021 – 2023</p>
+              <h4 class="text-lg font-bold">Animateur (BAFA)</h4>
+              <p class="text-gray-300">Mairie de Colombes</p>
+              <p class="mt-1 text-gray-200">Encadrement de groupes en accueil de loisirs.</p>
+            </li>
+          </ol>
+        </div>
+        <div>
+          <h3 class="text-2xl font-bold mb-6">Compétences</h3>
+          <div class="grid gap-6">
+            <div>
+              <h4 class="text-lg font-bold mb-2">Front</h4>
+              <ul class="flex flex-wrap gap-2"><li class="px-3 py-1 bg-white text-black text-sm rounded-full">Angular</li><li class="px-3 py-1 bg-white text-black text-sm rounded-full">React</li><li class="px-3 py-1 bg-white text-black text-sm rounded-full">TypeScript</li><li class="px-3 py-1 bg-white text-black text-sm rounded-full">Vue</li><li class="px-3 py-1 bg-white text-black text-sm rounded-full">React Native</li><li class="px-3 py-1 bg-white text-black text-sm rounded-full">Tailwind</li><li class="px-3 py-1 bg-white text-black text-sm rounded-full">HTML et CSS</li></ul>
+            </div>
+            <div>
+              <h4 class="text-lg font-bold mb-2">Back</h4>
+              <ul class="flex flex-wrap gap-2"><li class="px-3 py-1 bg-white text-black text-sm rounded-full">API REST</li><li class="px-3 py-1 bg-white text-black text-sm rounded-full">Node.js</li><li class="px-3 py-1 bg-white text-black text-sm rounded-full">Python</li><li class="px-3 py-1 bg-white text-black text-sm rounded-full">.NET (consommation d’API)</li><li class="px-3 py-1 bg-white text-black text-sm rounded-full">Supabase</li></ul>
+            </div>
+            <div>
+              <h4 class="text-lg font-bold mb-2">Systèmes</h4>
+              <ul class="flex flex-wrap gap-2"><li class="px-3 py-1 bg-white text-black text-sm rounded-full">Linux</li><li class="px-3 py-1 bg-white text-black text-sm rounded-full">Docker et Compose</li><li class="px-3 py-1 bg-white text-black text-sm rounded-full">Nginx</li><li class="px-3 py-1 bg-white text-black text-sm rounded-full">Bash</li><li class="px-3 py-1 bg-white text-black text-sm rounded-full">Git</li></ul>
+            </div>
+            <div>
+              <h4 class="text-lg font-bold mb-2">Outils</h4>
+              <ul class="flex flex-wrap gap-2"><li class="px-3 py-1 bg-white text-black text-sm rounded-full">Claude Code</li><li class="px-3 py-1 bg-white text-black text-sm rounded-full">Cursor</li><li class="px-3 py-1 bg-white text-black text-sm rounded-full">Figma</li><li class="px-3 py-1 bg-white text-black text-sm rounded-full">Vitest</li><li class="px-3 py-1 bg-white text-black text-sm rounded-full">MediaPipe et OpenCV</li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Animated Peaks Separator -->
+    <div class="peaks-container w-full overflow-hidden" aria-hidden="true">
+      <div class="peaks-wrapper flex">
+        <img
+          src="assets/separators/peaks/peaks-1.svg"
+          alt=""
+          class="peaks-img"
+        />
+        <img
+          src="assets/separators/peaks/peaks-2.svg"
+          alt=""
+          class="peaks-img"
+        />
+        <img
+          src="assets/separators/peaks/peaks-3.svg"
+          alt=""
+          class="peaks-img"
+        />
+        <!-- Répétition pour continuité -->
+        <img
+          src="assets/separators/peaks/peaks-1.svg"
+          alt=""
+          class="peaks-img"
+        />
+        <img
+          src="assets/separators/peaks/peaks-2.svg"
+          alt=""
+          class="peaks-img"
+        />
+        <img
+          src="assets/separators/peaks/peaks-3.svg"
+          alt=""
+          class="peaks-img"
+        />
+      </div>
+    </div>
+
+    <!-- Section Contact -->
+    <section
+      id="contactContainer"
+      class="flex flex-col items-center text-center bg-[#FDC93E] py-20 px-8"
+    >
+      <div class="max-w-4xl w-full">
+        <p class="text-black text-4xl font-bold my-12">Contact</p>
+
+        <!-- Coordonnées -->
+        <div class="mb-12">
+          <a
+            href="mailto:ryan.bardat.123@gmail.com"
+            class="text-black text-lg mb-4 hover:text-[#1f0043] transition-colors duration-300 block"
+          >
+            ryan.bardat.123@gmail.com
+          </a>
+          <a
+            href="tel:+33625996364"
+            class="text-black text-lg mb-8 hover:text-[#1f0043] transition-colors duration-300 block"
+          >
+            06 25 99 63 64
+          </a>
+        </div>
+
+        <!-- Réseaux sociaux -->
+        <div class="flex justify-center gap-8 mb-12">
+          <a
+            href="https://www.linkedin.com/in/ryan-bardat-177b38222/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Profil LinkedIn de Ryan Bardat"
+          >
+            <img
+              src="assets/icons/social/LINKEDIN.png"
+              alt="Logo LinkedIn"
+              class="h-[75px] w-[75px] hover:scale-110 transition-transform duration-300"
+            />
+          </a>
+          <a
+            href="https://github.com/REIG3N"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Profil GitHub de Ryan Bardat"
+          >
+            <img
+              src="assets/icons/social/Vector.svg"
+              alt="Logo GitHub"
+              class="h-[75px] w-[75px] hover:scale-110 transition-transform duration-300"
+            />
+          </a>
+        </div>
+
+        <!-- Formulaire de contact : géré par Netlify Forms, envoyé en AJAX par script.js -->
+        <form
+          id="contactForm"
+          name="contact"
+          method="POST"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+          novalidate
+          class="max-w-xl mx-auto mb-12 text-left grid gap-4"
+        >
+          <input type="hidden" name="form-name" value="contact" />
+          <p class="hidden"><label>Ne pas remplir <input name="bot-field" /></label></p>
+          <div>
+            <label for="contact-name" class="block font-semibold text-black mb-1">Nom</label>
+            <input id="contact-name" name="name" type="text" autocomplete="name" aria-describedby="contact-name-error" class="w-full px-4 py-3 rounded-lg bg-white text-black border-2 border-transparent focus:border-[#1f0043] focus:outline-none aria-[invalid=true]:border-red-600" />
+            <p id="contact-name-error" class="field-error text-red-700 text-sm mt-1" aria-live="polite"></p>
+          </div>
+          <div>
+            <label for="contact-email" class="block font-semibold text-black mb-1">E-mail</label>
+            <input id="contact-email" name="email" type="email" autocomplete="email" aria-describedby="contact-email-error" class="w-full px-4 py-3 rounded-lg bg-white text-black border-2 border-transparent focus:border-[#1f0043] focus:outline-none aria-[invalid=true]:border-red-600" />
+            <p id="contact-email-error" class="field-error text-red-700 text-sm mt-1" aria-live="polite"></p>
+          </div>
+          <div>
+            <div class="flex justify-between items-baseline mb-1">
+              <label for="contact-message" class="font-semibold text-black">Message</label>
+              <span id="contact-count" class="text-sm text-black/70">0 / 2000</span>
+            </div>
+            <textarea id="contact-message" name="message" rows="5" maxlength="2000" aria-describedby="contact-message-error" class="w-full px-4 py-3 rounded-lg bg-white text-black border-2 border-transparent focus:border-[#1f0043] focus:outline-none aria-[invalid=true]:border-red-600 resize-y"></textarea>
+            <p id="contact-message-error" class="field-error text-red-700 text-sm mt-1" aria-live="polite"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-4">
+            <button type="submit" class="px-8 py-3 bg-[#1f0043] text-white font-semibold rounded-lg hover:bg-black transition-colors duration-300 disabled:opacity-60">Envoyer</button>
+            <p id="contact-status" class="text-black font-semibold" role="status"></p>
+          </div>
+        </form>
+
+        <a
+          href="assets/CV_Ryan_Bardat.pdf"
+          download
+          class="inline-block px-8 py-3 bg-black text-white font-semibold rounded-lg hover:bg-[#1f0043] transition-colors duration-300"
+        >
+          Télécharger mon CV
+        </a>
+      </div>
+    </section>
+
+    <!-- Animated Steps Separator -->
+    <div class="steps-container w-full overflow-hidden" aria-hidden="true">
+      <div class="steps-wrapper flex">
+        <img src="assets/separators/steps/step-1.svg" alt="" class="steps-img" />
+        <img src="assets/separators/steps/step-2.svg" alt="" class="steps-img" />
+        <img src="assets/separators/steps/step-3.svg" alt="" class="steps-img" />
+        <!-- Répétition pour continuité -->
+        <img src="assets/separators/steps/step-1.svg" alt="" class="steps-img" />
+        <img src="assets/separators/steps/step-2.svg" alt="" class="steps-img" />
+        <img src="assets/separators/steps/step-3.svg" alt="" class="steps-img" />
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
