@@ -1,4 +1,5 @@
 import type { Project } from '../types'
+import { asset } from '../lib/asset'
 
 // Ordre = ordre d'affichage. Chaque projet affiche un statut honnête sur sa carte.
 export const projects: Project[] = [
@@ -11,7 +12,7 @@ export const projects: Project[] = [
     year: 2026,
     carousel: true,
     tags: ['Python', 'MediaPipe', 'OpenCV', 'Gradio'],
-    image: '/images/projects/cvboxing.jpg',
+    image: asset('/images/projects/cvboxing.jpg'),
     imageAlt:
       'Squelette détecté sur un direct du bras gauche, à côté de la chronologie des coups détectés',
     context:
@@ -34,7 +35,7 @@ export const projects: Project[] = [
     year: 2026,
     carousel: true,
     tags: ['Angular', 'TypeScript', 'Signals', 'Vitest'],
-    image: '/images/projects/contact-crm.jpg',
+    image: asset('/images/projects/contact-crm.jpg'),
     imageAlt: 'Tableau de bord de Contact CRM avec les statistiques et les derniers contacts',
     context: 'Application Angular sans backend : les données sont stockées dans le navigateur.',
     work: [
@@ -52,7 +53,7 @@ export const projects: Project[] = [
     origin: 'perso',
     status: 'en cours',
     year: 2026,
-    image: '/images/projects/homelab.jpg',
+    image: asset('/images/projects/homelab.jpg'),
     imageAlt: 'Schéma des services du serveur rb-server, regroupés par usage',
     tags: ['Docker Compose', 'Nginx', 'Ubuntu Server', 'Tailscale'],
     context:
@@ -70,7 +71,7 @@ export const projects: Project[] = [
     origin: 'perso',
     status: 'en cours',
     year: 2026,
-    image: '/images/projects/dotfiles.jpg',
+    image: asset('/images/projects/dotfiles.jpg'),
     imageAlt: 'Bureau Sway avec btop, fastfetch et Vim',
     tags: ['Linux', 'Sway', 'Shell', 'Vim'],
     context: 'Mon environnement de travail, versionné pour être réinstallé en quelques commandes.',
@@ -86,7 +87,7 @@ export const projects: Project[] = [
     year: 2026,
     carousel: true,
     tags: ['React Native', 'Expo', 'Supabase'],
-    image: '/images/projects/sparring-companion.jpg',
+    image: asset('/images/projects/sparring-companion.jpg'),
     imageAlt:
       'Trois écrans de Sparring Companion : connexion, tableau de bord de la semaine, saisie d’une session',
     context: 'Prototype d’application mobile, mis en pause après l’avoir testé à l’entraînement.',
@@ -102,7 +103,7 @@ export const projects: Project[] = [
     year: 2026,
     carousel: true,
     tags: ['React', 'JavaScript', 'PokéAPI'],
-    image: '/images/projects/pokequizz.jpg',
+    image: asset('/images/projects/pokequizz.jpg'),
     imageAlt: 'Écran d’accueil de PokeQuizz',
     context: 'Test technique réalisé pendant un processus de recrutement.',
     work: ['Consommation de la PokéAPI', 'Jeu par génération avec score'],
@@ -117,7 +118,7 @@ export const projects: Project[] = [
     status: 'projet de groupe',
     year: 2023,
     tags: ['GSAP', 'JavaScript', 'HTML/CSS'],
-    image: '/images/projects/harry-potter-quiz.jpg',
+    image: asset('/images/projects/harry-potter-quiz.jpg'),
     imageAlt: 'Écran d’accueil du quiz du Choixpeau',
     context:
       'Projet de groupe en creative coding. Le dépôt affiché est un fork du dépôt de l’équipe.',
@@ -133,7 +134,7 @@ export const projects: Project[] = [
     status: 'terminé',
     year: 2026,
     tags: ['React', 'TypeScript', 'React Router', 'Vitest'],
-    image: '/images/projects/blog-manager.jpg',
+    image: asset('/images/projects/blog-manager.jpg'),
     imageAlt: 'Liste des articles de Blog Manager avec la recherche et les filtres',
     context: 'Un blog complet côté navigateur, sans serveur.',
     work: [
@@ -151,7 +152,7 @@ export const projects: Project[] = [
     status: 'terminé',
     year: 2026,
     tags: ['Vue', 'TypeScript', 'Vitest'],
-    image: '/images/projects/to-do-manager.jpg',
+    image: asset('/images/projects/to-do-manager.jpg'),
     imageAlt: 'Liste de tâches du To-Do Manager avec les filtres par statut',
     context: 'Gestionnaire de tâches en Vue 3, données gardées dans le navigateur.',
     work: [
@@ -168,7 +169,7 @@ export const projects: Project[] = [
     status: 'terminé',
     year: 2026,
     tags: ['Python', 'CLI', 'JSON'],
-    image: '/images/projects/quizify.jpg',
+    image: asset('/images/projects/quizify.jpg'),
     imageAlt: 'Écran des résultats de Quizify dans le terminal',
     context: 'Projet Python réalisé seul.',
     work: [
@@ -185,7 +186,7 @@ export const projects: Project[] = [
     status: 'terminé',
     year: 2026,
     tags: ['Python', 'Pygame'],
-    image: '/images/projects/brick-breaker.jpg',
+    image: asset('/images/projects/brick-breaker.jpg'),
     imageAlt: 'Partie de casse-briques avec des briques en forme de citrouille',
     context: 'Casse-briques en Python, projet bonus.',
     work: ['Boucle de jeu, collisions, niveaux', 'Thème Halloween'],
@@ -199,7 +200,7 @@ export const projects: Project[] = [
     status: 'terminé',
     year: 2026,
     tags: ['React', 'TypeScript', 'Tailwind', 'Netlify'],
-    image: '/images/projects/pathcraft.jpg',
+    image: asset('/images/projects/pathcraft.jpg'),
     imageAlt: 'Page d’accueil de ce portfolio',
     context: 'Ce portfolio, codé sans kit d’interface.',
     work: [

@@ -71,3 +71,12 @@ Le dossier `portfolio-v1.5/` contient mon portfolio précédent (HTML, Tailwind,
 cd portfolio-v1.5 && python3 -m http.server 8000   # http://localhost:8000
 ```
 
+
+## Déploiement sur GitHub Pages
+
+Le site est aussi publié sur GitHub Pages : https://reig3n.github.io/pathcraft/
+
+- `npm run build:pages` compile le site avec la base `/pathcraft/` (mode `pages` dans `vite.config.ts`).
+- Le workflow `.github/workflows/pages.yml` compile et publie le site à chaque push sur `main`. Il copie `index.html` en `404.html` pour que les routes (`/about`, `/portfolio`) marchent au rechargement.
+- Dans le dépôt GitHub : Settings > Pages > Source : **GitHub Actions**.
+- Limites : GitHub Pages n'héberge que des fichiers statiques. Le formulaire de contact (Netlify Forms) et la photo Unsplash (fonction Netlify) ne marchent que sur la version Netlify.
